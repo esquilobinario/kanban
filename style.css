@@ -1,0 +1,414 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --laranja: #f97316;
+  --laranja-escuro: #c2410c;
+  --laranja-claro: #ffedd5;
+  --laranja-suave: #fdba74;
+  --verde: #16a34a;
+  --verde-escuro: #14532d;
+  --fundo: #fffaf5;
+  --branco: #ffffff;
+  --texto: #1f2937;
+  --cinza: #6b7280;
+  --borda: #fde3cc;
+  --vermelho: #b91c1c;
+}
+
+body {
+  font-family: 'Poppins', Arial, sans-serif;
+  background: var(--fundo);
+  color: var(--texto);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+header {
+  background: linear-gradient(135deg, var(--verde-escuro), var(--verde));
+  color: white;
+  padding: 25px 35px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  border-bottom: 5px solid var(--laranja);
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.12);
+}
+
+header h1 {
+  font-size: 28px;
+  font-weight: 700;
+}
+
+header p {
+  color: var(--laranja-claro);
+  font-size: 13px;
+}
+
+.logo {
+  width: 55px;
+  height: 55px;
+  border-radius: 12px;
+  object-fit: cover;
+  border: 2px solid var(--laranja);
+}
+
+.parallax {
+  background-image: url('https://upload.wikimedia.org/wikipedia/commons/e/ef/Kanban_office_supplies_Scanfil_Poland.jpg');
+  background-attachment: fixed;
+  background-size: cover;
+  background-position: center;
+  height: 300px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.parallax::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.35);
+}
+
+.parallax h2 {
+  position: relative;
+  color: white;
+  font-size: 32px;
+  text-align: center;
+}
+
+main {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+  padding: 30px;
+  max-width: 1300px;
+  width: 100%;
+  margin: auto;
+}
+
+.painel {
+  background: var(--branco);
+  padding: 25px;
+  border-radius: 16px;
+  border: 1px solid var(--borda);
+  box-shadow: 0 4px 15px rgba(249, 115, 22, 0.08);
+}
+
+.painel h2 {
+  font-size: 19px;
+  margin-bottom: 18px;
+  color: var(--verde-escuro);
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--texto);
+}
+
+input,
+textarea,
+select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--borda);
+  border-radius: 9px;
+  font-family: inherit;
+  font-size: 13px;
+  background: #fffdfb;
+  color: var(--texto);
+  transition: 0.2s;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  outline: none;
+  border-color: var(--laranja);
+  background: white;
+  box-shadow: 0 0 0 3px var(--laranja-claro);
+}
+
+.linha {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.botoes-form {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+button {
+  padding: 11px 16px;
+  border: none;
+  border-radius: 9px;
+  background: var(--laranja);
+  color: white;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+button:hover {
+  filter: brightness(0.92);
+  transform: translateY(-2px);
+}
+
+#btnSalvar {
+  flex: 1;
+}
+
+#btnCancelar {
+  background: var(--verde-escuro);
+}
+
+.oculto {
+  display: none !important;
+}
+
+.area-grafico {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 260px;
+}
+
+.caixa-grafico {
+  position: relative;
+  width: 100%;
+  max-width: 300px;
+}
+
+#semTarefas {
+  color: var(--cinza);
+  font-size: 14px;
+}
+
+.quadro {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.coluna {
+  background: var(--branco);
+  padding: 20px;
+  border-radius: 14px;
+  border: 1px solid var(--borda);
+  border-top: 5px solid var(--laranja);
+  box-shadow: 0 4px 15px rgba(249, 115, 22, 0.08);
+}
+
+.coluna-afazer {
+  border-top-color: var(--laranja);
+}
+
+.coluna-andamento {
+  border-top-color: var(--laranja-suave);
+}
+
+.coluna-concluidas {
+  border-top-color: var(--verde);
+}
+
+.coluna h2 {
+  font-size: 16px;
+  margin-bottom: 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: var(--verde-escuro);
+}
+
+.contador {
+  background: var(--laranja-claro);
+  color: var(--laranja-escuro);
+  padding: 4px 11px;
+  border-radius: 20px;
+  font-size: 12px;
+}
+
+.lista {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  min-height: 80px;
+}
+
+.cartao {
+  background: #fffdfb;
+  padding: 16px;
+  border-radius: 11px;
+  border: 1px solid var(--borda);
+  border-left: 5px solid #ccc;
+  transition: 0.2s;
+}
+
+.cartao:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 14px rgba(249, 115, 22, 0.15);
+}
+
+.cartao h3 {
+  font-size: 15px;
+  margin-bottom: 7px;
+  color: var(--verde-escuro);
+}
+
+.cartao p {
+  font-size: 13px;
+  margin-bottom: 10px;
+  color: var(--cinza);
+  word-break: break-word;
+}
+
+.info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 12px;
+  font-size: 11px;
+  color: var(--cinza);
+}
+
+.prioridade-baixa {
+  border-left-color: var(--verde);
+}
+
+.prioridade-media {
+  border-left-color: var(--laranja-suave);
+}
+
+.prioridade-alta {
+  border-left-color: var(--laranja-escuro);
+}
+
+.selo {
+  padding: 4px 10px;
+  border-radius: 20px;
+  color: white;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.selo-baixa {
+  background: var(--verde);
+}
+
+.selo-media {
+  background: var(--laranja);
+}
+
+.selo-alta {
+  background: var(--laranja-escuro);
+}
+
+.acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.acoes button {
+  font-size: 11px;
+  padding: 7px 10px;
+}
+
+.btn-mover {
+  background: var(--verde);
+}
+
+.btn-editar {
+  background: var(--laranja);
+}
+
+.btn-excluir {
+  background: var(--vermelho);
+}
+
+footer {
+  text-align: center;
+  padding: 20px;
+  color: var(--laranja-claro);
+  font-size: 12px;
+  border-top: 4px solid var(--laranja);
+  background: var(--verde-escuro);
+}
+
+@media (max-width: 900px) {
+  main {
+    grid-template-columns: 1fr;
+    padding: 20px;
+  }
+
+  .quadro {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 500px) {
+  header {
+    padding: 20px 15px;
+  }
+
+  header h1 {
+    font-size: 23px;
+  }
+
+  .logo {
+    width: 45px;
+    height: 45px;
+  }
+
+  .parallax {
+    height: 200px;
+  }
+
+  .parallax h2 {
+    font-size: 24px;
+  }
+
+  main {
+    padding: 14px;
+    gap: 15px;
+  }
+
+  .painel {
+    padding: 18px;
+  }
+
+  .linha {
+    grid-template-columns: 1fr;
+  }
+
+  .info {
+    align-items: flex-start;
+  }
+
+  .acoes button {
+    flex: 1;
+  }
+}

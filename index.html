@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kanban Quadro (Meu painel) - Igor Kaike Diniz dos Santos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <header>
+    <img src="https://upload.wikimedia.org/wikipedia/commons/d/d3/Simple-kanban-board-.jpg" alt="Quadro Kanban" class="logo">
+    <div>
+      <h1>Painel de Kanban</h1>
+      <p>Sistema de gerenciamento de tarefas</p>
+    </div>
+  </header>
+
+  <section class="parallax">
+    <h2>Organize suas ideias</h2>
+  </section>
+
+  <main>
+    <section class="painel">
+      <h2 id="tituloFormulario">Nova tarefa</h2>
+      <form id="formTarefa">
+        <label for="titulo">Título</label>
+        <input type="text" id="titulo" placeholder="Escreva sua tarefa. Ex: Trabalhar">
+
+        <label for="descricao">Descrição</label>
+        <textarea id="descricao" rows="3" placeholder="Detalhes da tarefa"></textarea>
+
+        <div class="linha">
+          <div>
+            <label for="prioridade">Prioridade</label>
+            <select id="prioridade">
+              <option value="">Selecione</option>
+              <option value="baixa">Baixa</option>
+              <option value="media">Média</option>
+              <option value="alta">Alta</option>
+            </select>
+          </div>
+          <div>
+            <label for="prazo">Prazo</label>
+            <input type="date" id="prazo">
+          </div>
+        </div>
+
+        <div class="botoes-form">
+          <button type="submit" id="btnSalvar">Cadastrar</button>
+          <button type="button" id="btnCancelar" class="oculto">Cancelar</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="painel">
+      <h2>Distribuição das tarefas</h2>
+      <div class="area-grafico">
+        <div id="caixaGrafico" class="caixa-grafico">
+          <canvas id="graficoKanban"></canvas>
+        </div>
+        <p id="semTarefas" class="oculto">Ainda não tem tarefas cadastradas.</p>
+      </div>
+    </section>
+
+    <section class="quadro">
+      <div class="coluna coluna-afazer">
+        <h2>A fazer <span class="contador" id="qtd-afazer">0</span></h2>
+        <div class="lista" id="lista-afazer"></div>
+      </div>
+      <div class="coluna coluna-andamento">
+        <h2>Em andamento <span class="contador" id="qtd-andamento">0</span></h2>
+        <div class="lista" id="lista-andamento"></div>
+      </div>
+      <div class="coluna coluna-concluidas">
+        <h2>Concluídas <span class="contador" id="qtd-concluidas">0</span></h2>
+        <div class="lista" id="lista-concluidas"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Igor Kaike Diniz dos Santos - Meu Painel Kanban - Gestão de Tarefas</p>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>
